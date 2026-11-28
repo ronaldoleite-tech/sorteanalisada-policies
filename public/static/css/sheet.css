@@ -50,3 +50,28 @@
     margin-bottom: 0.5rem;
 }
 .estatisticas-bloco .gerador-sub { line-height: 1.5; }
+
+/* Texto longo (ex.: lista de cidades): quebra de linha e alinhamento à esquerda */
+.ritz .waffle td.txt {
+    white-space: normal;
+    text-align: left;
+    vertical-align: top;
+    height: auto;
+    padding: 4px 8px;
+    line-height: 1.4;
+}
+
+/* Duas tabelas lado a lado (mais/menos sorteados); quebra em telas pequenas */
+.estat-duplo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+.estat-duplo .ritz.grid-container { width: auto; max-width: 100%; }
+.estat-sub {
+    font-size: 1.05rem;
+    color: #bbdefb;
+    margin: 0.4rem 0 0.6rem;
+}
+.estat-nota { margin-top: 0.8rem; }
