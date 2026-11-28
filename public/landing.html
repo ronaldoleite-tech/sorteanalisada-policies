@@ -7,7 +7,7 @@
 
     <!-- SEO Principal -->
     <title>Sorte Analisada Lite — Gerador de Palpites para Loterias | Google Play</title>
-    <meta name="description" content="Gere palpites inteligentes para Mega-Sena, Quina, Lotofácil e outras loterias. Filtros Aleatório, Monte Carlo, Especial Mega-Sena e Organizador de Jogos. Minigames com recompensa de palpites. Grátis no Google Play!">
+    <meta name="description" content="App grátis para gerar palpites da Mega-Sena, Quina, Lotofácil e mais: filtros Aleatório, Monte Carlo e Especial, Organizador de Jogos e minigames.">
     <meta name="keywords" content="app loteria android, palpites mega-sena, sorte analisada lite, gerador números loteria, quina lotofácil app, monte carlo loteria, gerador palpites grátis, jogo da forca loteria, filtro especial mega-sena, organizador de jogos, jogo da memória loteria, corrida da sorte">
     <meta name="robots" content="index, follow">
     <meta name="application-name" content="Sorte Analisada Lite">
@@ -17,7 +17,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sorteanalisada.com.br/landing">
     <meta property="og:title" content="Sorte Analisada Lite — Gerador de Palpites para Loterias">
-    <meta property="og:description" content="Gere suas dezenas na palma da mão com filtros inteligentes para Mega-Sena, Quina, Lotofácil e mais. Jogue Forca, Memória ou Corrida da Sorte e ganhe palpites bônus. Grátis no Google Play.">
+    <meta property="og:description" content="Gere suas dezenas na palma da mão com filtros estatísticos para Mega-Sena, Quina, Lotofácil e mais. Jogue Forca, Memória ou Corrida da Sorte e ganhe palpites bônus. Grátis no Google Play.">
     <meta property="og:image" content="https://sorteanalisada.com.br/static/images/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://sorteanalisada.com.br/landing">
     <meta name="twitter:title" content="Sorte Analisada Lite — Palpites para Loterias no Celular">
-    <meta name="twitter:description" content="Gere suas dezenas com filtros inteligentes. Jogue Forca, Memória ou Corrida da Sorte e ganhe palpites bônus. Grátis no Google Play.">
+    <meta name="twitter:description" content="Gere suas dezenas com filtros estatísticos. Jogue Forca, Memória ou Corrida da Sorte e ganhe palpites bônus. Grátis no Google Play.">
     <meta name="twitter:image" content="https://sorteanalisada.com.br/static/images/og-image.png">
 
     <!-- Mobile -->
@@ -46,6 +46,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@300;400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@300;400;600;700&display=swap"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Schema.org — SoftwareApplication (Rich Results Google) -->
@@ -60,11 +61,6 @@
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "BRL"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5",
-        "ratingCount": "10"
       },
       "description": "Gerador de palpites para loterias brasileiras com filtros Aleatório, Monte Carlo, Especial Mega-Sena e um Organizador de Jogos. Inclui os minigames Jogo da Forca, Jogo da Memória e Corrida da Sorte, que recompensam com palpites bônus."
 ,
@@ -444,6 +440,22 @@
         max-width: 800px; margin-left: auto; margin-right: auto;
     }
 
+    /* Título da seção de números (estava sem estilo) */
+    .stats h2 {
+        text-align: center; font-size: 2.5rem;
+        margin-bottom: 20px; color: var(--primary-gold);
+    }
+
+    /* Link discreto para o site (o foco da página é o app) */
+    .link-site { margin-top: 22px; font-size: 1rem; animation: fadeIn 1s ease-out 0.8s both; }
+    .link-site a { color: var(--text-light); text-decoration: underline; text-underline-offset: 4px; }
+    .link-site a:hover { color: var(--primary-gold); }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero::before, .logo, .hero h1, .hero-subtitle,
+        .hero-description, .loterias-chips, .link-site { animation: none; }
+    }
+
     /* ===== Botão secundário e seção do Gerador ===== */
     .cta-grupo {
         display: flex; flex-wrap: wrap;
@@ -504,18 +516,18 @@
     <div class="container">
         <div class="hero-content">
             <div class="logo">
-                <i class="fas fa-mobile-alt" aria-label="App Sorte Analisada Lite"></i>
+                <i class="fas fa-mobile-alt" role="img" aria-label="App Sorte Analisada Lite"></i>
             </div>
 
             <div class="app-badge">
-                <i class="fab fa-google-play"></i>
+                <i class="fab fa-google-play" aria-hidden="true"></i>
                 Disponível no Google Play — Grátis
             </div>
 
             <h1>Sorte Analisada Lite</h1>
             <p class="hero-subtitle">Gere rápido as suas Dezenas!</p>
             <p class="hero-description">
-                Tenha na palma da mão um gerador inteligente de palpites para as principais loterias brasileiras.
+                Tenha na palma da mão um gerador de palpites para as principais loterias brasileiras.
                 Filtros Aleatório, Monte Carlo e Especial Mega-Sena, além de um Organizador de Jogos.
                 Jogue Forca, Memória ou Corrida da Sorte e ganhe palpites bônus.
                 Tudo de forma gratuita.
@@ -525,25 +537,20 @@
                 <a href="https://play.google.com/store/apps/details?id=br.com.sorteanalisada.sorteanalisada"
                    class="cta-button"
                    target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Baixar Sorte Analisada Lite no Google Play">
-                    <i class="fab fa-google-play"></i>
+                   rel="noopener noreferrer">
+                    <i class="fab fa-google-play" aria-hidden="true"></i>
                     Baixe Grátis no Google Play
                 </a>
-                <a href="/"
-                   class="cta-button cta-secundario"
-                   aria-label="Gerar dezenas no site, organizar dezenas, ler o Blog Sorte Analisada">
-                    <i class="fa-solid fa-dice"></i>
-                    Gerar Dezenas, Ler o Blog e Organizar Palpites
-                </a>
             </div>
+
+            <p class="link-site">Prefere o navegador? <a href="/">Gere dezenas no site do Sorte Analisada</a></p>
 
             <div class="loterias-chips">
                 <span class="chip">Mega-Sena</span>
                 <span class="chip">Quina</span>
                 <span class="chip">Lotofácil</span>
                 <span class="chip">Dia de Sorte</span>
-                <span class="chip">Dupla Sena</span>
+                <span class="chip">Dupla-Sena</span>
                 <span class="chip">Lotomania</span>
             </div>
         </div>
@@ -555,13 +562,13 @@
     <div class="container">
         <h2>Tudo que você precisa no celular</h2>
         <p class="features-subtitle">
-            Simples de usar, poderoso nos bastidores — gere dezenas com inteligência
+            Simples de usar, com filtros estatísticos nos bastidores: gere dezenas em poucos toques
         </p>
 
         <div class="features-grid">
             <article class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-random"></i>
+                    <i class="fas fa-random" aria-hidden="true"></i>
                 </div>
                 <h3>Geração Aleatória</h3>
                 <p>Gere combinações aleatórias de forma rápida para qualquer loteria.
@@ -570,25 +577,23 @@
 
             <article class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-chart-line"></i>
+                    <i class="fas fa-chart-line" aria-hidden="true"></i>
                 </div>
                 <h3>Simulação Monte Carlo</h3>
-                <p>Palpites gerados com base em frequências históricas dos sorteios simulados,
-                usando o método estatístico Monte Carlo para sugestões mais embasadas.</p>
+                <p>Cada dezena é sorteada com peso proporcional à frequência que teve em milhares de simulações de sorteios. Um método para entretenimento: não aumenta a chance de ganhar.</p>
             </article>
 
             <article class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
                 </div>
                 <h3>Filtro Especial Mega-Sena</h3>
-                <p>Filtro da recompensa dos minigames e palpites bônus: um filtro estatístico exclusivo e avançado: controle de intervalos por posição,
-                equilíbrio de números, limite de primos e soma balanceada das dezenas.</p>
+                <p>É o filtro dos palpites que você ganha nos minigames e nos bônus: controla intervalos por posição, equilíbrio entre os números, limite de primos e soma balanceada das dezenas.</p>
             </article>
 
             <article class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-clipboard-list"></i>
+                    <i class="fas fa-clipboard-list" aria-hidden="true"></i>
                 </div>
                 <h3>Organizador de Jogos <span class="badge-novo">NOVO</span></h3>
                 <p>Escolha algumas dezenas na Mega-Sena, Quina, Dupla-Sena, Dia de Sorte ou Lotofácil
@@ -597,7 +602,7 @@
 
             <article class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-gamepad"></i>
+                    <i class="fas fa-gamepad" aria-hidden="true"></i>
                 </div>
                 <h3>Jogo da Forca</h3>
                 <p>Minigame integrado com categorias variadas. Acerte a palavra secreta e ganhe
@@ -606,7 +611,7 @@
 
             <article class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-brain"></i>
+                    <i class="fas fa-brain" aria-hidden="true"></i>
                 </div>
                 <h3>Jogo da Memória</h3>
                 <p>Combine os pares de cartas com nomes de loterias. Complete o desafio e ganhe
@@ -615,7 +620,7 @@
 
             <article class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-flag-checkered"></i>
+                    <i class="fas fa-flag-checkered" aria-hidden="true"></i>
                 </div>
                 <h3>Corrida da Sorte</h3>
                 <p>Escolha um carrinho — os nomes mudam a cada rodada, entre 9 loterias diferentes —
@@ -624,7 +629,7 @@
 
             <article class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-gift"></i>
+                    <i class="fas fa-gift" aria-hidden="true"></i>
                 </div>
                 <h3>Palpites Bônus</h3>
                 <p>Em qualquer um dos três minigames, assista um vídeo curto e ganhe 5 palpites Especiais
@@ -633,16 +638,16 @@
 
             <article class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-layer-group"></i>
+                    <i class="fas fa-layer-group" aria-hidden="true"></i>
                 </div>
                 <h3>6 Loterias Suportadas</h3>
                 <p>Mega-Sena, Quina, Lotofácil, Dia de Sorte (com sugestão do Mês),
-                Dupla Sena e Lotomania — com controle da quantidade de dezenas.</p>
+                Dupla-Sena e Lotomania — com controle da quantidade de dezenas.</p>
             </article>
 
             <article class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-sync-alt"></i>
+                    <i class="fas fa-sync-alt" aria-hidden="true"></i>
                 </div>
                 <h3>Layout Responsivo</h3>
                 <p>Interface que se adapta automaticamente ao portrait e landscape.
@@ -651,30 +656,12 @@
 
             <article class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-sliders-h"></i>
+                    <i class="fas fa-sliders-h" aria-hidden="true"></i>
                 </div>
                 <h3>Fácil de Usar</h3>
                 <p>Interface limpa e intuitiva. Escolha o filtro, a loteria e a quantidade de dezenas —
                 três toques e seus números estão prontos para copiar.</p>
             </article>
-        </div>
-    </div>
-</section>
-
-<!-- GERADOR ONLINE + BLOG -->
-<section class="blog-cta">
-    <div class="container">
-        <div class="blog-cta-box">
-            <h2>Sem Android? Gere Dezenas Direto no Site</h2>
-            <p>
-                No site do Sorte Analisada você gera números aleatórios para a Mega-Sena, Quina, Dupla-Sena,
-                Lotofácil e Dia de Sorte direto no navegador, de graça, e ainda lê curiosidades, estatísticas
-                e dicas no nosso Blog. O app traz a experiência completa — o site é o ponto de partida.
-            </p>
-            <a href="/" class="cta-button" aria-label="Acessar o Blog e o Gerador de Dezenas do Sorte Analisada">
-                <i class="fa-solid fa-book-open"></i>
-                Acessar o Gerador e o Blog
-            </a>
         </div>
     </div>
 </section>
@@ -712,7 +699,7 @@
 <section class="final-cta">
     <div class="container">
         <h2>Pronto para Gerar suas Dezenas?</h2>
-        <p>Baixe agora e tenha um gerador inteligente de palpites sempre com você — além de um Organizador de Jogos e três minigames com palpites bônus.</p>
+        <p>Baixe agora e tenha um gerador de palpites sempre com você — além de um Organizador de Jogos e três minigames com palpites bônus.</p>
 
         <div class="urgency-text">
             Grátis no Google Play — Android
@@ -722,16 +709,9 @@
             <a href="https://play.google.com/store/apps/details?id=br.com.sorteanalisada.sorteanalisada"
                class="cta-button"
                target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Baixar Sorte Analisada Lite no Google Play">
-                <i class="fab fa-google-play"></i>
+               rel="noopener noreferrer">
+                <i class="fab fa-google-play" aria-hidden="true"></i>
                 Baixe Grátis no Google Play
-            </a>
-            <a href="/"
-               class="cta-button cta-secundario"
-               aria-label="Ler o Blog Sorte Analisada, usar o gerador no site e organizar dezenas">
-                <i class="fa-solid fa-book-open"></i>
-                Gerar Dezenas, Ler o Blog e Organizar Palpites
             </a>
         </div>
     </div>
@@ -769,17 +749,17 @@
 
         <article class="faq-item">
             <h3>O que é o filtro Especial Mega-Sena?</h3>
-            <p>É um modo exclusivo para a Mega-Sena com regras estatísticas avançadas: controla intervalos por posição, limita a quantidade de números primos, evita sequências muito agrupadas e mantém a soma das dezenas dentro de uma faixa balanceada baseada em sorteios históricos.</p>
+            <p>É um modo exclusivo para a Mega-Sena com regras estatísticas avançadas: controla intervalos por posição, limita a quantidade de números primos, evita sequências muito agrupadas e mantém a soma das dezenas dentro de uma faixa balanceada baseada em sorteios históricos. Assim como os demais modos, é uma ferramenta de entretenimento e não aumenta a chance de ganhar.</p>
         </article>
 
         <article class="faq-item">
             <h3>O que é a Simulação Monte Carlo?</h3>
-            <p>Método estatístico que usa a frequência de cada número em sorteios simulados para gerar combinações ponderadas. Números que saíram mais vezes têm maior chance de serem sugeridos, respeitando os padrões dos sorteios simulados.</p>
+            <p>Método estatístico que usa a frequência de cada número em sorteios simulados para gerar combinações ponderadas. Números que saíram mais vezes têm maior chance de serem sugeridos, respeitando os padrões dos sorteios simulados. É um método para entretenimento: como em qualquer sorteio, não aumenta a chance de ganhar.</p>
         </article>
 
         <article class="faq-item">
             <h3>Quais loterias o app suporta?</h3>
-            <p>Mega-Sena, Quina, Lotofácil, Dia de Sorte (com sugestão do Mês da Sorte), Dupla Sena e Lotomania. Para cada loteria, você pode escolher a quantidade de dezenas dentro dos limites oficiais do jogo.</p>
+            <p>Mega-Sena, Quina, Lotofácil, Dia de Sorte (com sugestão do Mês da Sorte), Dupla-Sena e Lotomania. Para cada loteria, você pode escolher a quantidade de dezenas dentro dos limites oficiais do jogo.</p>
         </article>
 
         <article class="faq-item">
@@ -789,11 +769,30 @@
     </div>
 </section>
 
+<!-- SEM ANDROID? SITE (gerador, organizador, blog, estatísticas) -->
+<section class="blog-cta">
+    <div class="container">
+        <div class="blog-cta-box">
+            <h2>Sem Android? Gere Dezenas Direto no Site</h2>
+            <p>
+                No site do Sorte Analisada você gera 10 jogos de uma vez para Mega-Sena, Quina, Dupla-Sena,
+                Lotofácil, Dia de Sorte, +Milionária e Super Sete, no modo aleatório ou Monte Carlo, de graça e
+                direto no navegador. Também tem o Organizador de Jogos, o Blog com curiosidades e dicas e as
+                estatísticas da Mega da Virada. O app traz a experiência completa; o site é o ponto de partida.
+            </p>
+            <a href="/" class="cta-button cta-secundario">
+                <i class="fa-solid fa-dice" aria-hidden="true"></i>
+                Acessar o Gerador no Site
+            </a>
+        </div>
+    </div>
+</section>
+
 <!-- SEO CONTENT -->
 <section class="seo-content">
     <div class="container">
         <h2>App de Palpites para Loterias no Android</h2>
-        <p>O <strong>Sorte Analisada Lite</strong> é um aplicativo Android gratuito para gerar palpites nas principais loterias brasileiras: <strong>Mega-Sena, Quina, Lotofácil, Dia de Sorte, Dupla Sena e Lotomania</strong>. Com três modos de geração — Aleatório, Monte Carlo e Especial Mega-Sena — você tem flexibilidade para escolher a abordagem que preferir.</p>
+        <p>O <strong>Sorte Analisada Lite</strong> é um aplicativo Android gratuito para gerar palpites nas principais loterias brasileiras: <strong>Mega-Sena, Quina, Lotofácil, Dia de Sorte, Dupla-Sena e Lotomania</strong>. Com três modos de geração — Aleatório, Monte Carlo e Especial Mega-Sena — você tem flexibilidade para escolher a abordagem que preferir.</p>
         <br>
         <h3>Organizador de Jogos</h3>
         <p>O <strong>Organizador de Jogos</strong> é um recurso gratuito para Mega-Sena, Quina, Dupla-Sena, Dia de Sorte e Lotofácil. Escolha algumas dezenas e o app completa o restante, gerando 10 jogos combinados a partir desse conjunto — sem repetição entre eles e sem alterar a probabilidade real de acerto.</p>
@@ -805,7 +804,7 @@
         <p>O filtro <strong>Especial Mega-Sena</strong> aplica regras estatísticas avançadas para gerar combinações mais equilibradas, considerando distribuição de números por posição, presença de primos, soma total das dezenas e padrões de consecutivos.</p>
         <br>
         <h3>Simulação Monte Carlo no celular</h3>
-        <p>O método <strong>Monte Carlo</strong> pondera os números com base na frequência de sorteios simulados, oferecendo sugestões baseadas em dados estatísticos — direto no seu smartphone, sem necessidade de internet para gerar os palpites.</p>
+        <p>O método <strong>Monte Carlo</strong> pondera os números com base na frequência de sorteios simulados, oferecendo sugestões ponderadas por frequência — direto no seu smartphone, sem necessidade de internet para gerar os palpites. É um método para entretenimento e não aumenta a chance de ganhar.</p>
         <br>
 
         <p class="disclaimer">
@@ -824,13 +823,13 @@
             <a href="/terms">Termos de Uso</a>
         </p>
         <p>
-            <i class="fa-solid fa-envelope"></i>
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             <a href="mailto:contato@sorteanalisada.com.br">contato@sorteanalisada.com.br</a>
         </p>
         <p>
             Acesse também:
             <a href="https://www.instagram.com/sorteanalisadaoficial/?igsh=cW8zenNycWVieXF1" title="Instagram Sorte Analisada" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-instagram"></i> Instagram
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram
             </a> | 
             <a href="/" title="Gerador de Dezenas e Blog Sorte Analisada"> Gerador Online
             </a>
@@ -861,6 +860,8 @@
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
+    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !semMovimento)
     document.querySelectorAll('.feature-card, .stat-item, .faq-item').forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(20px)';
