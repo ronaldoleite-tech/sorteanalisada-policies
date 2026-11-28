@@ -229,6 +229,7 @@
         const notaModo = document.getElementById("gerador-modo-nota");
         const btnGerar = document.getElementById("gerador-gerar");
         const btnCopiar = document.getElementById("gerador-copiar");
+        const btnLimpar = document.getElementById("gerador-limpar");
         const area = document.getElementById("gerador-resultado");
         const status = document.getElementById("gerador-status");
         if (!select || !btnGerar || !btnCopiar || !area) return;
@@ -259,6 +260,7 @@
             area.innerHTML = "";
             area.appendChild(criar("p", "gerador-vazio", MENSAGEM_VAZIA));
             btnCopiar.disabled = true;
+            if (btnLimpar) btnLimpar.disabled = true;
         }
 
         function mostrarJogos(c) {
@@ -315,6 +317,7 @@
             }
 
             btnCopiar.disabled = false;
+            if (btnLimpar) btnLimpar.disabled = false;
         }
 
         btnGerar.addEventListener("click", function () {
@@ -354,6 +357,22 @@
         }
         select.addEventListener("change", aoMudarEscolha);
         if (selectModo) selectModo.addEventListener("change", aoMudarEscolha);
+
+        // Limpar: apaga os jogos da tela e volta ao estado inicial
+        if (btnLimpar) {
+            btnLimpar.addEventListener("click", function () {
+                pedido++;                      // descarta uma geração Monte Carlo ainda em andamento
+                btnGerar.disabled = false;
+                clearTimeout(timerCopiar);
+                btnCopiar.innerHTML = ROTULO_COPIAR;
+                mostrarVazio();
+                if (status) {
+                    status.textContent = "Jogos limpos.";
+                    setTimeout(function () { status.textContent = ""; }, 2000);
+                }
+                btnGerar.focus();              // o botão Limpar fica desabilitado; leva o foco para Gerar
+            });
+        }
 
         btnCopiar.addEventListener("click", function () {
             if (!conjuntoAtual) return;

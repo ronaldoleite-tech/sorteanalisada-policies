@@ -842,3 +842,88 @@ section[id] {
     .bolas { gap: 8px; }
     .coluna-rotulo { font-size: 0.6rem; }
 }
+
+/* ==============================
+   GERADOR: botão "Limpar jogos"
+   ============================== */
+.botao-limpar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: transparent;
+    color: #bbdefb;
+    border: 2px solid rgba(187, 222, 251, 0.6);
+    border-radius: 40px;
+    padding: 0.8rem 1.6rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.botao-limpar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    color: #fff;
+    border-color: #fff;
+}
+
+.botao-limpar:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.botao-limpar:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .botao-limpar { font-size: 1rem; padding: 0.7rem 1.2rem; }
+}
+
+/* ==============================
+   SEÇÃO DE ESTATÍSTICAS (index)
+   ============================== */
+.estatisticas-lista {
+    margin: 0 0 1rem 1.4rem;
+    padding: 0;
+    text-align: left;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.estatisticas-lista li {
+    margin-bottom: 0.4rem;
+}
+
+.estatisticas-acao {
+    text-align: center;
+    margin-top: 1.2rem;
+}
+
+.botao-estatisticas {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #000;
+    text-decoration: none;
+    background: linear-gradient(145deg, var(--cor-dourado), var(--cor-dourado-hover));
+    border-radius: 40px;
+    padding: 0.8rem 1.6rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao-estatisticas:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.botao-estatisticas:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}

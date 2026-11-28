@@ -1,0 +1,52 @@
+/* Tabelas exportadas do Google Planilhas (página /estatisticas).
+   Versão enxuta do sheet.css: sem regras globais (body, a, html) para não
+   brigar com o blog.css. Tudo fica restrito a .ritz. */
+.ritz.grid-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #fff;
+    color: #000;
+    border-radius: 8px;
+}
+.ritz.grid-container:focus-visible { outline: 3px solid var(--cor-dourado); outline-offset: 2px; }
+.ritz .waffle {
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+}
+.ritz .waffle td,
+.ritz .waffle th {
+    overflow: hidden;
+    border: 0 solid transparent;
+    border-width: 0 1px 1px 0;
+    vertical-align: middle;
+    background: #fff;
+    padding: 0 3px;
+    height: 24px;
+}
+/* Estilos de célula (cores, bordas, alinhamento) vindos do Planilhas; só os usados */
+.ritz .waffle .s7{border-bottom:1px SOLID #000000;border-right:1px SOLID #000000;background-color:#ffff00;text-align:center;font-weight:bold;color:#000000;font-size:12pt;vertical-align:middle;white-space:nowrap;padding:0px 3px 0px 3px;}
+.ritz .waffle .s8{border-bottom:1px SOLID #000000;border-right:1px SOLID #000000;background-color:#ececec;text-align:center;font-weight:bold;color:#000000;font-size:12pt;vertical-align:middle;white-space:nowrap;padding:0px 3px 0px 3px;}
+.ritz .waffle .s9{border-bottom:1px SOLID #000000;border-right:1px SOLID #000000;background-color:#ffffff;text-align:center;color:#000000;font-size:12pt;vertical-align:middle;white-space:nowrap;padding:0px 3px 0px 3px;}
+.ritz .waffle .s13{border-bottom:1px SOLID #000000;border-right:1px SOLID #000000;background-color:#bdd6ee;text-align:center;font-weight:bold;color:#000000;font-size:12pt;vertical-align:middle;white-space:nowrap;padding:0px 3px 0px 3px;}
+.ritz .waffle .s14{border-bottom:1px SOLID #000000;border-right:1px SOLID #000000;background-color:#ececec;text-align:center;color:#000000;font-size:12pt;vertical-align:middle;white-space:nowrap;padding:0px 3px 0px 3px;}
+.ritz .waffle .s15{border-bottom:1px SOLID #000000;border-right:1px SOLID #000000;background-color:#ececec;text-align:center;color:#000000;font-size:12pt;white-space:nowrap;padding:0px 3px 0px 3px;}
+.ritz .waffle .s19{border-bottom:1px SOLID #000000;border-right:1px SOLID #000000;background-color:#a8d08d;text-align:center;font-weight:bold;color:#000000;font-size:12pt;vertical-align:middle;white-space:nowrap;padding:0px 3px 0px 3px;}
+.ritz .waffle .s20{border-bottom:1px SOLID #000000;border-right:1px SOLID #000000;background-color:#ffc000;text-align:center;font-weight:bold;color:#000000;font-size:12pt;vertical-align:middle;white-space:nowrap;padding:0px 3px 0px 3px;}
+.ritz .waffle .s21{border-bottom:1px SOLID #000000;border-right:1px SOLID #000000;background-color:#ffffff;text-align:center;font-weight:bold;color:#000000;font-size:12pt;vertical-align:middle;white-space:nowrap;padding:0px 3px 0px 3px;}
+.ritz .waffle .s22{border-bottom:1px SOLID #000000;border-right:1px SOLID #000000;background-color:#ffffff;text-align:center;color:#000000;font-size:12pt;white-space:nowrap;padding:0px 3px 0px 3px;}
+.ritz .waffle .s25{border-bottom:1px SOLID #000000;border-right:1px SOLID #000000;background-color:#bf9000;text-align:center;font-weight:bold;color:#000000;font-size:12pt;vertical-align:middle;white-space:nowrap;padding:0px 3px 0px 3px;}
+
+/* Página de estatísticas */
+.estat-titulo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    color: var(--cor-dourado);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+.estatisticas-bloco .gerador-sub { line-height: 1.5; }
