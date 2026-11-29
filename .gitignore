@@ -1,0 +1,11 @@
+@"
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+node_modules/
+*.log
+Thumbs.db
+.DS_Store
+"@ | Out-File -Encoding ascii .gitignore

@@ -1,0 +1,24 @@
+# Worker independente do site: busca os resultados na API da Caixa e grava no KV.
+# Não abre páginas do site, não carrega anúncios e não registra dados de visitantes.
+
+name = "sorteanalisada-resultados"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+# Logs do Workers (aparecem no painel: Worker > Observability). Útil para conferir cada execução do cron.
+[observability]
+enabled = true
+
+# Crons em UTC. Brasília = UTC-3 (sem horário de verão desde 2019):
+#   02:00 UTC = 23:00 em Brasília (logo após os sorteios da noite)
+#   06:00 UTC = 03:00 em Brasília (o horário original)
+#   12:00 UTC = 09:00 em Brasília (reforço, caso a Caixa publique com atraso)
+# A coleta é idempotente: rodar mais vezes não duplica nada. Para voltar a um único horário,
+# deixe apenas "0 6 * * *".
+[triggers]
+crons = ["0 2 * * *", "0 6 * * *", "0 12 * * *"]
+
+# Mesmo namespace KV usado pelo site (binding LOTERIAS_KV no wrangler.jsonc da raiz).
+[[kv_namespaces]]
+binding = "LOTERIAS_KV"
+id = "7f7264cc2a534f46ae259d43b6f922b0"

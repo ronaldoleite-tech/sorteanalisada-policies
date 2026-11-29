@@ -124,11 +124,18 @@ function resultado(c) {
 
 function acumulado(c) {
     if (c.chave === "federal") return "";
-    if (c.acumulou) {
-        return '<p class="res-acum res-acum-sim"><strong>Acumulou!</strong>' +
-            (c.valorAcumulado > 0 ? " Valor acumulado: <strong>" + dinheiro.format(c.valorAcumulado) + "</strong>" : "") + "</p>";
-    }
-    return '<p class="res-acum res-acum-nao">Não acumulou</p>';
+    return c.acumulou
+        ? '<p class="res-acum res-acum-sim"><strong>Acumulou!</strong></p>'
+        : '<p class="res-acum res-acum-nao">Não acumulou</p>';
+}
+
+// Estimativa de prêmio do próximo concurso (mesma informação do site oficial da Caixa).
+// Não aparece quando a Caixa não informa o valor (ex.: Federal).
+function estimativa(c) {
+    const v = c.proximo && c.proximo.valorEstimado;
+    if (!(v > 0)) return "";
+    return '<p class="res-estimativa"><span class="res-estimativa-rotulo">Estimativa de prêmio do próximo concurso</span>' +
+        '<strong class="res-estimativa-valor">' + dinheiro.format(v) + "</strong></p>";
 }
 
 function linhasPremios(lista) {
@@ -171,7 +178,7 @@ function card(c) {
         '<h2 id="t-' + esc(c.chave) + '" class="res-nome">' + esc(c.nome) + "</h2>" +
         '<p class="res-concurso">Concurso <strong>' + esc(c.concurso) + "</strong> · " + esc(c.data) + "</p>" +
         (local ? '<p class="res-local"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ' + esc(local) + "</p>" : "") +
-        resultado(c) + acumulado(c) + premiacao(c) + proximo(c) +
+        resultado(c) + acumulado(c) + estimativa(c) + premiacao(c) + proximo(c) +
         "</article>";
 }
 
@@ -249,10 +256,9 @@ window.addEventListener('load', function() {
 </header>
 
 <nav class="nav-interna" aria-label="Navegação do site">
-    <a href="/">Início</a>
-    <a href="/#gerador">Gerador</a>
-    <a href="/organizador">Organizador</a>
-    <a href="/#artigos">Artigos</a>
+    <a href="/">Gerador de dezenas</a>
+    <a href="/organizador">Organizador de jogos</a>
+    <a href="/blog">Blog Sorte Analisada</a>
     <a href="https://play.google.com/store/apps/details?id=br.com.sorteanalisada.sorteanalisada">App Sorte Analisada</a>
     <a href="/privacy">Política de Privacidade</a>
     <a href="/terms">Termos de Uso</a>
@@ -261,8 +267,8 @@ window.addEventListener('load', function() {
 <main>
     <section id="resultados" aria-labelledby="res-titulo">
         <h2 id="res-titulo" class="titulo-artigos">🏆 Últimos Resultados</h2>
-        <p class="res-aviso"><strong>Atenção:</strong> os resultados exibidos podem apresentar atraso na atualização. Para confirmar os números sorteados e conferir os resultados oficiais, consulte os canais oficiais das <a href="https://loterias.caixa.gov.br/" target="_blank" rel="noopener noreferrer" class="link-interno">Loterias Caixa</a>.</p>
 ` + corpoPrincipal(dados) + `
+        <p class="res-aviso"><strong>Atenção:</strong> os resultados exibidos podem apresentar atraso na atualização. Para confirmar os números sorteados e conferir os resultados oficiais, consulte os canais oficiais das <a href="https://loterias.caixa.gov.br/" target="_blank" rel="noopener noreferrer" class="link-interno">Loterias Caixa</a>.</p>
         <p class="gerador-aviso">
             ** Informações públicas das loterias, exibidas apenas para consulta e entretenimento. Jogue com responsabilidade.
             Loterias são para maiores de 18 anos.
@@ -279,14 +285,13 @@ window.addEventListener('load', function() {
         </a>
     </div>
     <div class="copyright">
-        <a href="/">Início</a><br>
+        <a href="/">Gerador de dezenas</a><br>
         <a href="/organizador">Organizador de Jogos</a><br>
-        <a href="/ultimosresultados">Últimos Resultados</a><br>
-        <a href="/landing">Conheça o App</a><br>
+        <a href="/blog">Blog Sorte Analisada</a><br>
+        <a href="https://play.google.com/store/apps/details?id=br.com.sorteanalisada.sorteanalisada">App Sorte Analisada</a><br>
         <a href="mailto:contato@sorteanalisada.com.br" title="Contato"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contato</a><br>
         <a href="/privacy">Política de Privacidade</a><br>
         <a href="/terms">Termos de Uso</a><br>
-        <a href="https://play.google.com/store/apps/details?id=br.com.sorteanalisada.sorteanalisada">App Sorte Analisada</a><br>
         ™ 2026 Sorte Analisada. Todos os direitos reservados.
     </div>
 </footer>

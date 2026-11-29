@@ -1,9 +1,10 @@
-
 {
   "name": "sorteanalisada-policies",
+  "main": "src/index.js",
   "compatibility_date": "2026-11-20",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
   "kv_namespaces": [
     {
