@@ -126,16 +126,23 @@ async function buscar(chave) {
         try {
             const resp = await fetch(API + chave, {
                 headers: {
-                    "Accept": "application/json",
-                    "User-Agent": "SorteAnalisada/1.0 (+https://sorteanalisada.com.br)"
+                    "Accept": "application/json, text/plain, */*",
+                    "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+                    "Referer": "https://loterias.caixa.gov.br/",
+                    "Origin": "https://loterias.caixa.gov.br",
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
                 },
                 signal: controle.signal
             });
-            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            if (!resp.ok) {
+                const corpo = await resp.text().catch(function () { return ""; });
+                const ray = resp.headers.get("cf-ray") || "";
+                throw new Error("HTTP " + resp.status + (ray ? " [" + ray + "]" : "") + (corpo ? " - " + corpo.slice(0, 80).replace(/\s+/g, " ") : ""));
+            }
             return await resp.json();
         } catch (e) {
             ultimoErro = e;
-            if (t < TENTATIVAS) await esperar(ESPERA_ENTRE_TENTATIVAS_MS);
+            if (t < TENTATIVAS) await esperar(ESPERA_ENTRE_TENTATIVAS_MS * t);
         } finally {
             clearTimeout(timer);
         }
