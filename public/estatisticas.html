@@ -54,6 +54,11 @@
             .ritz .waffle td.dest-mais, .legenda.dest-mais { background-color:#fff176; color:#1a1a1a; font-weight:700; }
             .ritz .waffle td.dest-nunca, .legenda.dest-nunca { background-color:#b3e5fc; color:#1a1a1a; font-weight:700; }
             .legenda { display:inline-block; padding:1px 8px; border-radius:4px; }
+            /* Faixas de dezenas por coluna: azul = faixa mais frequente da coluna; laranja = faixa rara (média de 10 sorteios ou mais) */
+            .ritz .waffle td.med-menor, .legenda.med-menor { background-color:#bdd7ee; color:#1a1a1a; font-weight:700; }
+            .ritz .waffle td.med-rara, .legenda.med-rara { background-color:#f8cbad; color:#1a1a1a; }
+            .link-discreto { margin:2rem 0 .5rem; text-align:center; font-size:.8rem; opacity:.75; }
+            .link-discreto a { color:inherit; text-decoration:underline; }
         </style>
     </head>
     <body>
@@ -166,9 +171,9 @@
                     <h3 id="est-9" class="estat-titulo">Faixas de dezenas por coluna: média de sorteios</h3>
                     <p class="gerador-sub">Total de concursos dividido pelo número de vezes que cada faixa de dezenas saiu em cada coluna (a Coluna 1 guarda a menor dezena do sorteio e a Coluna 6 a maior). Quanto menor o valor, mais vezes a faixa saiu naquela coluna: 1,43, por exemplo, significa uma vez a cada 1,43 sorteios, em média. O traço indica que a faixa nunca saiu naquela coluna.</p>
                     <div class="ritz grid-container" tabindex="0" role="region" aria-labelledby="est-9">
-                        <table class="waffle" style="width:800px" cellspacing="0" cellpadding="0"><colgroup><col style="width:140px"><col style="width:110px"><col style="width:110px"><col style="width:110px"><col style="width:110px"><col style="width:110px"><col style="width:110px"></colgroup><thead><tr><th scope="col" class="s20">Faixa de dezenas</th><th scope="col" class="s20">Coluna 1</th><th scope="col" class="s20">Coluna 2</th><th scope="col" class="s20">Coluna 3</th><th scope="col" class="s20">Coluna 4</th><th scope="col" class="s20">Coluna 5</th><th scope="col" class="s20">Coluna 6</th></tr></thead><tbody><tr><td class="s21">1 a 10</td><td class="s9">1,43</td><td class="s9">3,87</td><td class="s9">20,89</td><td class="s9">220,79</td><td class="s9">-</td><td class="s9">-</td></tr><tr><td class="s21">11 a 20</td><td class="s9">4,40</td><td class="s9">2,45</td><td class="s9">3,83</td><td class="s9">12,62</td><td class="s9">88,31</td><td class="s9">-</td></tr><tr><td class="s21">21 a 30</td><td class="s9">16,18</td><td class="s9">4,14</td><td class="s9">2,87</td><td class="s9">4,26</td><td class="s9">12,57</td><td class="s9">90,91</td></tr><tr><td class="s21">31 a 40</td><td class="s9">128,79</td><td class="s9">12,51</td><td class="s9">3,92</td><td class="s9">2,68</td><td class="s9">4,08</td><td class="s9">15,69</td></tr><tr><td class="s21">41 a 50</td><td class="s9">618,20</td><td class="s9">83,54</td><td class="s9">12,17</td><td class="s9">3,93</td><td class="s9">2,46</td><td class="s9">3,98</td></tr><tr><td class="s21">51 a 60</td><td class="s9">-</td><td class="s9">3.091,00</td><td class="s9">193,19</td><td class="s9">18,51</td><td class="s9">3,88</td><td class="s9">1,48</td></tr></tbody></table>
+                        <table class="waffle" style="width:800px" cellspacing="0" cellpadding="0"><colgroup><col style="width:140px"><col style="width:110px"><col style="width:110px"><col style="width:110px"><col style="width:110px"><col style="width:110px"><col style="width:110px"></colgroup><thead><tr><th scope="col" class="s20">Faixa de dezenas</th><th scope="col" class="s20">Coluna 1</th><th scope="col" class="s20">Coluna 2</th><th scope="col" class="s20">Coluna 3</th><th scope="col" class="s20">Coluna 4</th><th scope="col" class="s20">Coluna 5</th><th scope="col" class="s20">Coluna 6</th></tr></thead><tbody><tr><td class="s21">1 a 10</td><td class="s9 med-menor">1,43</td><td class="s9">3,87</td><td class="s9 med-rara">20,89</td><td class="s9 med-rara">220,79</td><td class="s9 med-rara">-</td><td class="s9 med-rara">-</td></tr><tr><td class="s21">11 a 20</td><td class="s9">4,40</td><td class="s9 med-menor">2,45</td><td class="s9">3,83</td><td class="s9 med-rara">12,62</td><td class="s9 med-rara">88,31</td><td class="s9 med-rara">-</td></tr><tr><td class="s21">21 a 30</td><td class="s9 med-rara">16,18</td><td class="s9">4,14</td><td class="s9 med-menor">2,87</td><td class="s9">4,26</td><td class="s9 med-rara">12,57</td><td class="s9 med-rara">90,91</td></tr><tr><td class="s21">31 a 40</td><td class="s9 med-rara">128,79</td><td class="s9 med-rara">12,51</td><td class="s9">3,92</td><td class="s9 med-menor">2,68</td><td class="s9">4,08</td><td class="s9 med-rara">15,69</td></tr><tr><td class="s21">41 a 50</td><td class="s9 med-rara">618,20</td><td class="s9 med-rara">83,54</td><td class="s9 med-rara">12,17</td><td class="s9">3,93</td><td class="s9 med-menor">2,46</td><td class="s9">3,98</td></tr><tr><td class="s21">51 a 60</td><td class="s9 med-rara">-</td><td class="s9 med-rara">3.091,00</td><td class="s9 med-rara">193,19</td><td class="s9 med-rara">18,51</td><td class="s9">3,88</td><td class="s9 med-menor">1,48</td></tr></tbody></table>
                     </div>
-                    <p class="gerador-aviso estat-nota">Base de referência fixa: concursos 1 a 3091.</p>
+                    <p class="gerador-aviso estat-nota"><span class="legenda med-menor">Azul</span> faixa que sai em menos concursos, em média, naquela coluna &nbsp;|&nbsp; <span class="legenda med-rara">Laranja</span> faixa rara: média de 10 sorteios ou mais (ou que nunca saiu) &nbsp;|&nbsp; sem cor: faixa comum. Base de referência fixa: concursos 1 a 3091.</p>
                 </section>
 
                 <section class="gerador estatisticas-bloco" aria-labelledby="est-10">
@@ -196,22 +201,13 @@
                     <p class="gerador-aviso estat-nota">Amostra de referência fixa (concursos 1 a 3.091), sem necessidade de atualização contínua. Nas ocorrências raras (como 6 primos ou 0 pares) há poucos casos, então a média daquela linha varia mais. Esses números descrevem a matemática do jogo e o histórico observado: não preveem o próximo sorteio, que é sempre independente. Conteúdo apenas para estudo e curiosidade.</p>
                 </section>
                 
-                <section id="codigos" class="destaque-gerador" aria-labelledby="codigos-titulo">
-                    <h2 id="codigos-titulo">💻 Códigos no GitHub</h2>
-                    <p>Compartilhamos no GitHub alguns códigos abertos de estudo do Sorte Analisada, como um script que gera todas as combinações da Mega-Sena, um exemplo de machine learning que gera um jogo de 6 dezenas e um para fechamento.</p>
-                    <p class="gerador-aviso">
-                        <strong>Atenção:</strong> os arquivos são apenas para estudo e curiosidade. Eles não conferem vantagem alguma e também não aumentam nem reduzem a probabilidade de acerto: todas as combinações têm a mesma chance e nenhum programa prevê resultados.
-                    </p>
-                    <p style="margin-top: 1rem;">
-                        <a href="https://github.com/ronaldoleite-tech/sorteanalisada-estudos" target="_blank" rel="noopener noreferrer" class="link-interno">
-                            <i class="fa-brands fa-github" aria-hidden="true"></i> Ver os códigos no GitHub
-                        </a>
-                    </p>
-                </section>
+                
                 
                 <p class="estatisticas-acao"><a href="/" class="link-interno">← Voltar ao Gerador de Dezenas</a></p>
                 <br>
                 <a href="#topo" class="voltar-topo">Voltar ao Topo ↑</a>
+
+                <p id="codigos" class="link-discreto">Curioso sobre como fazemos os estudos? Códigos abertos, só para estudo e curiosidade (sem vantagem nem efeito nas chances), no <a href="https://github.com/ronaldoleite-tech/sorteanalisada-estudos" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
             </main>
 
             <footer class="site-footer">
