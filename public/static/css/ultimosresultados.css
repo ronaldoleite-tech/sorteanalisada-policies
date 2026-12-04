@@ -119,15 +119,13 @@
 .res-acum-sim { background: rgba(255, 215, 0, 0.15); color: var(--cor-dourado); }
 .res-acum-nao { background: rgba(255, 255, 255, 0.08); color: #bbdefb; }
 
-/* Premiação e jogos (tabelas dentro de <details>) */
-.res-premios,
-.res-jogos {
+/* Premiação (tabela dentro de <details>) */
+.res-premios {
     width: 100%;
     text-align: left;
 }
 
-.res-premios summary,
-.res-jogos summary {
+.res-premios summary {
     cursor: pointer;
     font-weight: 700;
     color: var(--cor-dourado);
@@ -135,8 +133,7 @@
     text-align: center;
 }
 
-.res-premios summary:focus-visible,
-.res-jogos summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.res-premios summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 .res-rolagem { overflow-x: auto; }
 
@@ -160,20 +157,14 @@
     text-align: left;
 }
 
-.res-card td:nth-child(n+2):not(.res-partida),
+.res-card td:nth-child(n+2),
 .res-card thead th:nth-child(n+2) { text-align: right; }
-.res-card .res-partida { text-align: left; }
 .res-card tr.res-grupo th {
     padding-top: 0.7rem;
     color: var(--cor-dourado);
     font-size: 0.8rem;
     text-align: left;
 }
-
-/* Loteca: título "Partida" à esquerda, como o texto; coluna final (1, X ou 2) centralizada */
-.res-jogos thead th:nth-child(2) { text-align: left; }
-.res-jogos td:last-child,
-.res-jogos thead th:last-child { text-align: center; }
 
 /* Federal */
 .res-bilhetes {
